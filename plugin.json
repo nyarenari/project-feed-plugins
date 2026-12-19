@@ -16,5 +16,14 @@
     "tasks",
     "project-feed",
     "mcp"
-  ]
+  ],
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "servers": {
+        "Project Feed": {
+          "trust": "untrusted"
+        }
+      }
+    }
+  }
 }
