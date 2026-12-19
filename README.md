@@ -1,6 +1,6 @@
 # Project Feed plugins
 
-Use Project Feed from Cursor, Codex, Claude Code, Gemini CLI, Hermes Agent, and clients that support the Agent Plugins standard.
+Use [Project Feed](https://projectfeed.app) from Cursor, Codex, Claude Code, Gemini CLI, Hermes Agent, and clients that support the Agent Plugins standard. Project Feed puts every project's updates in one feed, with browser file review for 3D models, CAD, video, audio, sprite sheets, and PDFs, plus portals and tasks.
 
 The repository packages one hosted MCP connection with shared skills for task execution, project planning, status reports, and backlog triage. Client-specific manifests stay thin so every client receives the same workflows.
 
@@ -126,6 +126,13 @@ The plugins send Project Feed tool requests to `https://projectfeed.app/api/mcp`
 Disconnect the client in Project Feed if a device or client account is no longer trusted.
 
 See the [Project Feed MCP documentation](https://projectfeed.app/docs/agents/mcp) and [Project Feed privacy policy](https://projectfeed.app/privacy) for service details.
+
+## Links
+
+- [Project Feed](https://projectfeed.app)
+- [Hosted MCP documentation](https://projectfeed.app/docs/agents/mcp)
+- [pf CLI documentation](https://projectfeed.app/docs/cli)
+- [Free browser file viewers](https://projectfeed.app/tools)
 
 ## Support
 
