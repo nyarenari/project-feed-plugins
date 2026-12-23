@@ -16,6 +16,17 @@ Upload the completed ZIP through the OpenAI Platform plugin dashboard, connect t
 
 The repository can be installed directly as a Claude Code marketplace. An organization owner submits its GitHub source through the [Claude directory portal](https://claude.ai/directory/manage). Submit the hosted MCP connector and plugin bundle separately. Run `claude plugin validate --strict --profile directory .` before submitting the bundle.
 
+## Antigravity
+
+Submit through the [Antigravity plugin form](https://forms.gle/2EX5RFYPoJe1UgxR9). Google handles Marketplace and MCP Store listings there, not in its forum. The form has no repository field, so put the repository URL in the plugin description. It also asks the company to accept a set of plugin commitments, so get the owner's approval first.
+
+Run `agy plugin validate .` before submitting. It should report no errors. Warnings about `.mcp.json`, `mcp.json`, and the root `plugin.json` are expected because those files belong to other clients.
+
+- `.antigravity-plugin/plugin.json` takes precedence over the root `plugin.json`, and `.antigravity-plugin/README.md` is the listing page.
+- Server names in `mcp_config.json` can use only letters, digits, `_`, and `-`. Antigravity adds the plugin and server names to every tool name, so keep the server name short.
+- `assets/logo-padded.svg` is `assets/logo.svg` with the 10% transparent margin the listing asks for. Update both together.
+- Sign-in uses `https://antigravity.google/oauth-callback` on local installs and `https://antigravity.google.com/oauth/callback` for Remote Agents.
+
 ## Gemini CLI
 
 Add the `gemini-cli-extension` topic to the public GitHub repository. Gemini CLI discovers gallery entries from public tagged repositories with `gemini-extension.json` at the repository root.

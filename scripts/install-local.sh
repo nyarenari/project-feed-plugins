@@ -85,6 +85,15 @@ install_claude() {
   printf 'Installed Project Feed in Claude Code. Run /mcp and choose Project Feed to sign in.\n'
 }
 
+install_antigravity() {
+  command -v agy >/dev/null || {
+    printf 'Antigravity CLI is not installed.\n' >&2
+    exit 1
+  }
+  agy plugin install "$plugin_root"
+  printf 'Installed Project Feed in Antigravity. Run /plugin and choose Sign in under project-feed.\n'
+}
+
 install_gemini() {
   command -v gemini >/dev/null || {
     printf 'Gemini CLI is not installed.\n' >&2
@@ -98,9 +107,10 @@ case "$client" in
   cursor) install_cursor ;;
   codex) install_codex ;;
   claude) install_claude ;;
+  antigravity) install_antigravity ;;
   gemini) install_gemini ;;
   *)
-    printf 'Usage: %s {cursor|codex|claude|gemini}\n' "$0" >&2
+    printf 'Usage: %s {cursor|codex|claude|antigravity|gemini}\n' "$0" >&2
     exit 2
     ;;
 esac
