@@ -1,0 +1,27 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "project-feed",
+  "displayName": "Project Feed",
+  "version": "0.3.2",
+  "description": "Plan work, manage tasks, and share project progress in Project Feed. Pick up a task, triage a backlog, or write a status report from Antigravity.",
+  "author": {
+    "name": "Nyarenari",
+    "url": "https://projectfeed.app"
+  },
+  "homepage": "https://projectfeed.app/docs/agents/mcp",
+  "repository": "https://github.com/nyarenari/project-feed-plugins",
+  "license": "MIT",
+  "keywords": [
+    "productivity",
+    "project-management",
+    "tasks",
+    "project-feed",
+    "mcp"
+  ],
+  "logo": "assets/logo-padded.svg",
+  "suggestedPrompts": [
+    "Pick up a Project Feed task and keep it current while you work",
+    "Turn this feature brief into a Project Feed task plan",
+    "Summarize the status of a Project Feed project"
+  ]
+}

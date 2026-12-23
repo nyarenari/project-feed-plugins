@@ -32,6 +32,7 @@ const manifests = {
   cursor: await readJson(".cursor-plugin/plugin.json"),
   codex: await readJson(".codex-plugin/plugin.json"),
   claude: await readJson(".claude-plugin/plugin.json"),
+  antigravity: await readJson(".antigravity-plugin/plugin.json"),
   gemini: await readJson("gemini-extension.json"),
 };
 
@@ -90,6 +91,15 @@ for (const field of ["license", "skills", "mcpServers", "interface"]) {
   }
 }
 
+for (const field of ["displayName", "author", "logo", "license", "suggestedPrompts"]) {
+  if (!manifests.antigravity[field]) {
+    errors.push(`Antigravity manifest is missing ${field}`);
+  }
+}
+if (manifests.antigravity.suggestedPrompts?.length > 3) {
+  errors.push("Antigravity manifest has more than three suggested prompts");
+}
+
 for (const manifest of [manifests.cursor, manifests.codex, manifests.claude]) {
   for (const field of ["skills", "mcpServers"]) {
     if (manifest[field]) {
@@ -99,6 +109,7 @@ for (const manifest of [manifests.cursor, manifests.codex, manifests.claude]) {
 }
 
 await requirePath(manifests.cursor.logo);
+await requirePath(manifests.antigravity.logo);
 
 const cursorMcp = await readJson("mcp.json");
 if (cursorMcp.$schema !== "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json") {
@@ -115,11 +126,26 @@ if (claudeMcp.mcpServers?.["Project Feed"]?.type !== "http") {
 
 const codexMcp = await readJson(".codex-mcp.json");
 
+const antigravityServers = Object.entries(
+  (await readJson("mcp_config.json")).mcpServers ?? {},
+);
+if (antigravityServers.length !== 1) {
+  errors.push("Antigravity MCP config must have exactly one server");
+}
+// Antigravity drops every tool of a server whose name has other characters.
+for (const [name] of antigravityServers) {
+  if (!/^[A-Za-z0-9_-]+$/.test(name)) {
+    errors.push(`Antigravity MCP server name "${name}" would hide its tools`);
+  }
+}
+
 const credentialFields = /"(headers|bearer_token_env_var|userConfig|variables|settings)"/;
 for (const [label, value] of Object.entries({
   "Agent Plugins MCP": cursorMcp,
   "Claude MCP": claudeMcp,
   "Codex MCP": codexMcp,
+  "Antigravity MCP": antigravityServers,
+  "Antigravity manifest": manifests.antigravity,
   "Claude manifest": manifests.claude,
   "Cursor manifest": manifests.cursor,
   "Gemini manifest": manifests.gemini,
@@ -134,6 +160,7 @@ const endpoints = [
   claudeMcp.mcpServers?.["Project Feed"]?.url,
   codexMcp["Project Feed"]?.url,
   manifests.gemini.mcpServers?.["project-feed"]?.httpUrl,
+  antigravityServers[0]?.[1].serverUrl,
 ];
 if (endpoints.some((endpoint) => endpoint !== "https://projectfeed.app/api/mcp")) {
   errors.push("MCP endpoint differs between clients");
@@ -165,6 +192,7 @@ for (const entry of await readdir(skillRoot, { withFileTypes: true })) {
 
 for (const relativePath of [
   "README.md",
+  ".antigravity-plugin/README.md",
   "SECURITY.md",
   "LICENSE",
   "docs/PUBLISHING.md",

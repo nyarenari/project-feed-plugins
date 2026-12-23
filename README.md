@@ -1,6 +1,6 @@
 # Project Feed plugins
 
-Use [Project Feed](https://projectfeed.app) from Cursor, Codex, Claude Code, Gemini CLI, Hermes Agent, and clients that support the Agent Plugins standard. Project Feed puts every project's updates in one feed, with browser file review for 3D models, CAD, video, audio, sprite sheets, and PDFs, plus portals and tasks.
+Use [Project Feed](https://projectfeed.app) from Cursor, Codex, Claude Code, Antigravity, Gemini CLI, Hermes Agent, and clients that support the Agent Plugins standard. Project Feed puts every project's updates in one feed, with browser file review for 3D models, CAD, video, audio, sprite sheets, and PDFs, plus portals and tasks.
 
 The repository packages one hosted MCP connection with shared skills for task execution, project planning, status reports, and backlog triage. Client-specific manifests stay thin so every client receives the same workflows.
 
@@ -11,6 +11,7 @@ The repository packages one hosted MCP connection with shared skills for task ex
 | Cursor | Cursor Plugin | `./scripts/install-local.sh cursor` |
 | Codex and ChatGPT | Codex Plugin | `./scripts/install-local.sh codex` |
 | Claude Code | Claude Code Plugin | `./scripts/install-local.sh claude` |
+| Antigravity | Antigravity Plugin | `./scripts/install-local.sh antigravity` |
 | Gemini CLI | Gemini CLI Extension | `./scripts/install-local.sh gemini` |
 | Hermes Agent | Agent Plugin | `hermes plugins install nyarenari/project-feed-plugins` |
 | Agent Plugins clients | Agent Plugin | Install this repository with the client's plugin command |
@@ -19,7 +20,7 @@ The repository packages one hosted MCP connection with shared skills for task ex
 
 Each client signs in to Project Feed with OAuth the first time it connects. You approve the connection on the Project Feed sign-in page, and the client stores its own token. Nothing needs to be copied into the plugin.
 
-Project Feed MCP access requires a Pro workspace. The agent gets the same access you have. A sign-in binds to the first workspace it uses; clients that can send the `x-project-feed-workspace` header choose which one that is.
+Free workspaces get read-only MCP access. Creating and updating work requires a Pro workspace. The agent gets the same access you have. A sign-in binds to the first workspace it uses; clients that can send the `x-project-feed-workspace` header choose which one that is.
 
 ### Cursor
 
@@ -56,6 +57,16 @@ claude plugin install project-feed@project-feed
 ```
 
 Start Claude Code, run `/mcp`, choose Project Feed, and sign in.
+
+### Antigravity
+
+Install the plugin from GitHub:
+
+```bash
+agy plugin install https://github.com/nyarenari/project-feed-plugins
+```
+
+Start Antigravity, run `/plugin`, expand `project-feed`, and choose **Sign in**. In the Antigravity app, open **Plugins > Installed** and sign in from the plugin's page.
 
 ### Gemini CLI
 
@@ -112,6 +123,7 @@ The client manifests are:
 - `.cursor-plugin/plugin.json` and `.cursor-plugin/marketplace.json`
 - `.codex-plugin/plugin.json` and `.agents/plugins/marketplace.json`
 - `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`
+- `.antigravity-plugin/plugin.json`, with its server in `mcp_config.json`
 - `gemini-extension.json`
 - `plugin.json` for the Agent Plugins standard
 
